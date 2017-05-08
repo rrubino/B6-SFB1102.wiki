@@ -22,6 +22,7 @@ Libraries used:
 
 In addition, for Language Model features, we went with SRILM, as it is easy to compile and use for both Windows and Unix.
 
+Please check [this](https://github.com/rrubino/B6-SFB1102/wiki/List-of-Features) page for the list of features and their documentation.
 
 
 
