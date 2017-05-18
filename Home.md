@@ -4,9 +4,9 @@ The aim of the project is a toolkit that makes it easy and fast to do machine le
 
 The toolkit is developed with three goals in mind:
 
-1- Easy to get it running.
-2- Easy to develop text related features.
-3- Easy to test the performance of those features.
+1- Easy to get it running.  
+2- Easy to develop text related features.  
+3- Easy to test the performance of those features.  
 
 It is coded entirely in Python.
 
