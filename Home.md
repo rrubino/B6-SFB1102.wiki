@@ -24,5 +24,7 @@ In addition, for Language Model features, we went with SRILM, as it is easy to c
 
 Please check [this](https://github.com/rrubino/B6-SFB1102/wiki/List-of-Features) page for the list of features and their documentation.
 
+The following activity diagram shows the pipeline of the toolkit to aid developers in modifying and extending the code to their needs.
+![Activity diagram](https://github.com/rrubino/B6-SFB1102/blob/master/userdoc/activity.pdf)
 
 
