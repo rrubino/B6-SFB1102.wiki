@@ -26,14 +26,14 @@ Please check [this](https://github.com/rrubino/B6-SFB1102/wiki/List-of-Features)
 
 # Developer's Guide 
 
-To add a new feature, simply add a new .py file in the folder '''infodens/feature_extractor'''
-The file should have a class that inherents the Feature_extractor class. You should then proceed to create your feature extractor function which is simply a method in the class but has the decorator @featid(n) where n is the id you give to your feature. Handling the feature IDs is the responsibility of the feature creator, so add an ID that is not in use.
+To add a new feature, simply add a new .py file in the folder ```infodens/feature_extractor```
+The file should have a class that inherents the ```Feature_extractor``` class. You should then proceed to create your feature extractor function which is simply a method in the class but has the decorator ```@featid(n)``` where n is the id you give to your feature. Handling the feature IDs is the responsibility of the feature creator, so add an ID that is not in use.
 
-The feature must return a Scipy sparse matrix with dimension (n x m) where n is the number of sentences in the input file (mandatory) and m is the feature vector's length, which can vary depending on your feature.
+The feature must return a Scipy sparse matrix with dimension ```(n x m)``` where ```n``` is the number of sentences in the input file (mandatory) and ```m``` is the feature vector's length, which can vary depending on your feature.
 
 So in summary, below we give an example of a simple feature:
 
-'''
+```
 class Surface_features(Feature_extractor):
     
     @featid(1)    
@@ -58,8 +58,7 @@ class Surface_features(Feature_extractor):
             i += 1
 
         return aveWordLen
-'''
-
+```
 
 The following activity diagram shows the pipeline of the toolkit to aid developers in modifying and extending the code to their needs.
 ![Activity diagram](https://github.com/rrubino/B6-SFB1102/blob/master/userdoc/activity.png)
