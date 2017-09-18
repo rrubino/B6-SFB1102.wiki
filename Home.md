@@ -29,7 +29,9 @@ Please check [this](https://github.com/rrubino/B6-SFB1102/wiki/List-of-Features)
 To add a new feature, simply add a new .py file in the folder ```infodens/feature_extractor```
 The file should have a class that inherents the ```Feature_extractor``` class. You should then proceed to create your feature extractor function which is simply a method in the class but has the decorator ```@featid(n)``` where n is the id you give to your feature. Handling the feature IDs is the responsibility of the feature creator, so add an ID that is not in use.
 
-The feature must return a Scipy sparse matrix with dimension ```(n x m)``` where ```n``` is the number of sentences in the input file (mandatory) and ```m``` is the feature vector's length, which can vary depending on your feature.
+The feature function takes as input (other than ```self```) an ```argString``` variable, which is a string passed in the config file and is left to each feature extractor to define. And finally, the ```preprocessReq``` flag, this flag tells the function if this is a preprocessing call, in which the function calls the preprocessor to invoke the operations it needs. The preprocessor's functions are idempotent. This is done to prevent duplication of preprocessing operations, for example POS tagging or building language models.
+
+Finally, the feature must return a Scipy sparse lil matrix with dimension ```(n x m)``` where ```n``` is the number of sentences in the input file (mandatory) and ```m``` is the feature vector's length, which can vary depending on your feature.
 
 So in summary, below we give an example of a simple feature:
 
@@ -46,8 +48,10 @@ class Surface_features(Feature_extractor):
             self.preprocessor.gettokenizeSents()
             return 1
 
+        # Define an empty sparse lil matrix
         aveWordLen = sparse.lil_matrix((self.preprocessor.getSentCount(), 1))
 
+        # Loop and fill it.
         i = 0
         for sentence in self.preprocessor.gettokenizeSents():
             if len(sentence) is 0:
